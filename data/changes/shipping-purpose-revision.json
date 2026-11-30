@@ -1,0 +1,32 @@
+[
+  {
+    "namespace": "ship",
+    "object": "account-a",
+    "prefix": "/shipping/invoices",
+    "use": "打印",
+    "modes": [],
+    "rev": 2
+  },
+  {
+    "namespace": "ship",
+    "object": "account-a",
+    "prefix": "/shipping/returns",
+    "use": "质检退件",
+    "modes": [
+      "R",
+      "W"
+    ],
+    "rev": 1
+  },
+  {
+    "namespace": "test",
+    "object": "sandbox",
+    "prefix": "/shipping",
+    "use": "打印演练",
+    "modes": [
+      "R",
+      "W"
+    ],
+    "rev": 1
+  }
+]

@@ -1,0 +1,206 @@
+{
+  "facts": {
+    "pods": [
+      {
+        "cluster": "pack",
+        "namespace": "ship",
+        "name": "wrap",
+        "uid": "p-81",
+        "node": "n-4",
+        "volumes": [
+          {
+            "claim": "orders",
+            "path": "/run/orders",
+            "read_only": true,
+            "container": "print"
+          },
+          {
+            "claim": "logs",
+            "path": "/run/logs",
+            "read_only": false,
+            "container": "injected-metrics"
+          }
+        ]
+      },
+      {
+        "cluster": "pack",
+        "namespace": "test",
+        "name": "wrap",
+        "uid": "p-82",
+        "node": "n-4",
+        "volumes": [
+          {
+            "claim": "orders",
+            "path": "/run/demo",
+            "read_only": false,
+            "container": "print"
+          }
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "namespace": "ship",
+        "claim": "orders",
+        "pv": "pv-1",
+        "generation": 3
+      },
+      {
+        "namespace": "ship",
+        "claim": "logs",
+        "pv": "pv-2",
+        "generation": 1
+      },
+      {
+        "namespace": "test",
+        "claim": "orders",
+        "pv": "pv-3",
+        "generation": 1
+      }
+    ],
+    "volumes": [
+      {
+        "pv": "pv-1",
+        "driver": "demo.csi",
+        "object": "account-a",
+        "logical_root": "/shipping",
+        "content_generation": 9
+      },
+      {
+        "pv": "pv-2",
+        "driver": "demo.csi",
+        "object": "account-a",
+        "logical_root": "/shipping/returns",
+        "content_generation": 9
+      },
+      {
+        "pv": "pv-3",
+        "driver": "demo.csi",
+        "object": "sandbox",
+        "logical_root": "/shipping",
+        "content_generation": 1
+      }
+    ],
+    "mountinfo": [
+      {
+        "node": "n-4",
+        "boot": "boot-b",
+        "pod_uid": "p-81",
+        "destination": "/run/orders",
+        "object": "account-a",
+        "source": "/shipping",
+        "generation": 9,
+        "writable": false,
+        "propagated": []
+      },
+      {
+        "node": "n-4",
+        "boot": "boot-b",
+        "pod_uid": "p-81",
+        "destination": "/run/logs",
+        "object": "account-a",
+        "source": "/shipping/returns",
+        "generation": 9,
+        "writable": true,
+        "propagated": [
+          "/shipping/invoices"
+        ]
+      },
+      {
+        "node": "n-4",
+        "boot": "boot-a",
+        "pod_uid": "p-81",
+        "destination": "/run/logs",
+        "object": "account-a",
+        "source": "/shipping/returns",
+        "generation": 8,
+        "writable": false,
+        "propagated": []
+      },
+      {
+        "node": "n-4",
+        "boot": "boot-b",
+        "pod_uid": "p-82",
+        "destination": "/run/demo",
+        "object": "sandbox",
+        "source": "/shipping",
+        "generation": 1,
+        "writable": true,
+        "propagated": []
+      }
+    ],
+    "purposes": [
+      {
+        "namespace": "ship",
+        "object": "account-a",
+        "prefix": "/shipping/invoices",
+        "use": "打印",
+        "modes": [
+          "R"
+        ],
+        "rev": 1
+      },
+      {
+        "namespace": "ship",
+        "object": "account-a",
+        "prefix": "/shipping/returns",
+        "use": "质检退件",
+        "modes": [
+          "R",
+          "W"
+        ],
+        "rev": 1
+      },
+      {
+        "namespace": "test",
+        "object": "sandbox",
+        "prefix": "/shipping",
+        "use": "打印演练",
+        "modes": [
+          "R",
+          "W"
+        ],
+        "rev": 1
+      }
+    ],
+    "nodes": [
+      {
+        "name": "n-4",
+        "boot": "boot-b",
+        "drivers": [
+          "demo.csi"
+        ],
+        "fenced_view": true
+      },
+      {
+        "name": "n-5",
+        "boot": "boot-c",
+        "drivers": [
+          "demo.csi"
+        ],
+        "fenced_view": false
+      }
+    ]
+  },
+  "resources": {
+    "account-a-v9-invoice": {
+      "revision": 1,
+      "body": "c2hpcHBpbmcgaW52b2ljZSB2OQ=="
+    },
+    "account-a-v9-returns": {
+      "revision": 1,
+      "body": "cmV0dXJuIGxhYmVscw=="
+    },
+    "sandbox-v1": {
+      "revision": 1,
+      "body": "ZmljdGlvbmFsIGZpeHR1cmU="
+    }
+  },
+  "actions": [
+    "admit-pod",
+    "bind-volume",
+    "attach-view",
+    "fence-writes",
+    "detach-view"
+  ]
+}
