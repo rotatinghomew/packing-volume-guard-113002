@@ -202,5 +202,8 @@
     "attach-view",
     "fence-writes",
     "detach-view"
+  ],
+  "delete_actions": [
+    "detach-view"
   ]
 }
